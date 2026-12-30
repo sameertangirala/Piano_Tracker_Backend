@@ -1,0 +1,27 @@
+# Files and folders that `COPY . .` in the Dockerfile must skip.
+# Keeps the image small and keeps secrets out of it.
+
+# Git history: not needed to run the app
+.git
+
+# Local virtual environment: packages are installed fresh from requirements.txt
+.venv
+
+# PyCharm / IDE settings
+.idea
+
+# Python bytecode caches
+__pycache__
+*.pyc
+
+# Local SQLite database: the container uses PostgreSQL
+db.sqlite3
+
+# Local secrets: must never be baked into the image
+.env
+
+# Created by collectstatic inside the image during the build
+staticfiles
+
+# macOS folder metadata
+.DS_Store
